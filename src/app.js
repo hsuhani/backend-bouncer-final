@@ -49,50 +49,6 @@ app.use(
 // normally send browser Origin headers.
 // ========================================
 
-const allowedOrigins = (process.env.CLIENT_URL || "")
-    .split(",")
-    .map(value => value.trim())
-    .filter(Boolean);
-
-app.use(
-    cors({
-        origin(origin, callback) {
-
-            // Allow native mobile apps and requests
-            // without a browser Origin header.
-            if (!origin) {
-                return callback(null, true);
-            }
-
-            // Allow configured browser origins.
-            if (allowedOrigins.includes(origin)) {
-                return callback(null, true);
-            }
-
-            return callback(
-                Object.assign(
-                    new Error("Origin not allowed by CORS"),
-                    { statusCode: 403 }
-                )
-            );
-        },
-
-        methods: [
-            "GET",
-            "POST",
-            "PATCH",
-            "PUT",
-            "DELETE",
-            "OPTIONS"
-        ],
-
-        allowedHeaders: [
-            "Content-Type",
-            "Authorization"
-        ]
-    })
-);
-
 
 // ========================================
 // REQUEST BODY PARSING
