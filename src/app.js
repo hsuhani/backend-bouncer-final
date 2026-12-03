@@ -49,7 +49,10 @@ app.use(
 // normally send browser Origin headers.
 // ========================================
 
-
+const allowedOrigins = (process.env.CLIENT_URL || "")
+    .split(",")
+    .map(value => value.trim())
+    .filter(Boolean);
 
 app.use(
     cors({
